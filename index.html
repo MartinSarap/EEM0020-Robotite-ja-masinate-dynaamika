@@ -60,8 +60,21 @@
 }
 
 :root {
+  /* Figure palette */
+  --figure-ink: #222;
+  --figure-black: #000;
+  --figure-white: #fff;
+  --figure-grid: #a6a6a6;
+  --figure-body: #d1d1d1;
+  --figure-plane: #e4e4e4;
+  --figure-ghost: #ccc;
+  --figure-flow: #888;
+  --figure-muted: #aaa;
+  --figure-handle: #2466a0;
+  --figure-hint: #555;
   --body-color: hsl(0, 5%, 10%);
-  --body-bg-color: hsl(210, 20%, 98%);
+  /*--body-bg-color: hsl(210, 20%, 98%);*/
+  --body-bg-color: #FAF7F2;
   --link-visited: hsl(0, 100%, 33%);
   --link-focus-outline: hsl(220, 90%, 52%);
   --pre-bg-color: hsl(210, 28%, 93%);
@@ -770,7 +783,7 @@ body { max-width: none; padding: 2rem 1.25rem 2rem 358px; }
 #translation-2d { flex: 1 1 290px; min-width: 0; }
 .figure-values { flex: 0 1 190px; width: min(100%, 190px); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .figure-values p { margin: .55rem 0; text-indent: 0; }
-.figure-values .figure-hint { color: #555; font-size: .8rem; line-height: 1.35; }
+.figure-values .figure-hint { color: var(--figure-hint); font-size: .8rem; line-height: 1.35; }
 #translation-2d { touch-action: none; user-select: none; }
 #translation-2d .body-shape { cursor: grab; }
 #translation-2d .rotation-handle { cursor: crosshair; }
@@ -821,7 +834,7 @@ body { max-width: none; padding: 2rem 1.25rem 2rem 358px; }
 <h1 id="jäiga-keha-liikumine">2 Jäiga keha liikumine</h1>
 
 <h2 id="pööramismaatriks-tasandil">2.1 Pööramismaatriks tasandil</h2>
-<p>Joonisel on esitatud \(xy\)-tasand fikseeritud koordinaadistikuga \(\rf{s}\), mis on defineeritud ühikvektorite \(\uvec{x}_s\) ja \(\uvec{y}_s\) kaudu. Tasandil paikneb hall keha, mille koordinaadistik \(\rf{b}\) on defineeritud ühikvektorite \(\uvec{x}_\mathrm{b}\) ja \(\uvec{y}_\mathrm{b}\) kaudu.</p>
+<p>Joonisel on esitatud \(xy\)-tasand fikseeritud koordinaadistikuga \(\rf{s}\), mis on defineeritud ühikvektorite \(\uvec{x}_s\) ja \(\uvec{y}_s\) kaudu. Tasandil paikneb hall keha, mille külge kinnitatud koordinaadistik \(\rf{b}\) on defineeritud ühikvektorite \(\uvec{x}_\mathrm{b}\) ja \(\uvec{y}_\mathrm{b}\) kaudu.</p>
 <figure class="chapter-figure tikz-figure" aria-label="Koordinaatsüsteemid ja jäik keha tasandil">
 <div class="interactive-figure">
 <div id="translation-2d" role="img" aria-label="Koordinaatsüsteemid ja jäik keha tasandil"></div>
@@ -832,323 +845,94 @@ body { max-width: none; padding: 2rem 1.25rem 2rem 358px; }
 </div></div>
 <noscript>Joonise kuvamiseks tuleb JavaScript sisse lülitada.</noscript>
 </figure>
-<!-- Original TikZ source, retained as a reference. -->
-<script type="text/plain" id="translation-2d-tikz">
-\begin{tikzpicture}[
-    x=1.5cm, y=1.5cm,
-    axis/.style={line width=0.9pt,
-    -{Triangle[length=4.5mm,width=2.3mm]}},
-    position/.style={line width=0.6pt,
-    -{Triangle[length=2.4mm,width=1.2mm]}}
-    ]
-    \def\bodyangle{60}
-    \coordinate (S) at (0,0);
-    \coordinate (B) at (2,1);
-    % Background grid
-    \foreach \x in {-1,0,1,2,3}
-    \draw[gray!65,line width=0.25pt]
-    (\x,-1.5) -- (\x,2.5);
-    \foreach \y in {-1,0,1,2}
-    \draw[gray!65,line width=0.25pt]
-    (-1.5,\y) -- (3.5,\y);
-    % Body silhouette in the rotated coordinate system
-    \begin{scope}[shift={(B)},rotate=\bodyangle]
-        \fill[black!18]
-        (0,0) -- (0,1.22) -- (0.32,1.22)
-        -- (0.32,0.42) -- (0.53,0.42)
-        -- (0.53,0) -- cycle;
-    \end{scope}
-    % Hatching at the fixed frame
-    \foreach \t in {0,0.08,...,0.56} {
-    \draw[line width=0.4pt]
-    (\t,-0.08) -- ({\t+0.08},0);
-    \draw[line width=0.4pt]
-    (-0.08,\t) -- (0,{\t+0.08});
-    }
-    % Fixed frame {s}
-    \draw[axis] (S) -- (1,0)
-    node[below,yshift=-1pt]
-    {$\uvec{x}_\mathrm{s}$};
-    \draw[axis] (S) -- (0,1)
-    node[left,pos=0.86]
-    {$\uvec{y}_\mathrm{s}$};
-    \node[below left,inner sep=1pt] at (S)
-    {$\rf{s}$};
-    % Position vector
-    \draw[position] (S) -- (B)
-    node[midway,below right] {$\vb{p}$};
-    \node[above] at (B)
-    {$p$};
-    % Horizontal reference and angle
-    \draw[densely dashed,line width=0.4pt]
-    (B) -- ++(0.83,0);
-    \draw[-{Stealth[length=1.3mm,width=1mm]},line width=0.5pt]
-    (B) ++(0.47,0)
-    arc[start angle=0,end angle=\bodyangle,radius=0.47];
-    \path (B) ++({\bodyangle/2}:0.69)
-    node {$\theta$};
-    % Rotated frame {b}
-    \draw[axis] (B) -- ++(\bodyangle:1)
-    node[right,inner sep=2pt]
-    {$\uvec{x}_\mathrm{b}$};
-    \draw[axis] (B) -- ++({\bodyangle+90}:1)
-    node[below,yshift=-2pt]
-    {$\uvec{y}_\mathrm{b}$};
-    \node[below right,inner sep=1pt,yshift=-1pt] at (B)
-    {$\rf{b}$};
-\end{tikzpicture}
-</script>
-<p>Halli keha konfiguratsiooni kirjeldamiseks peame teadma vaid koordinaadistiku \(\rf{b}\) positsiooni ja orientatsiooni \(\rf{s}\) suhtes. Esimest aitab kirjeldada vektor \(\vb{p}\): 
+
+Halli keha konfiguratsiooni kirjeldamiseks peame teadma vaid koordinaadistiku \(\rf{b}\) positsiooni ja orientatsiooni \(\rf{s}\) suhtes. Esimest aitab kirjeldada vektor \(\vb{p}_\mathrm{b}\): 
 \[
-\vb{p}=p_\mathrm{x}\uvec{x}_\mathrm{s}+p_\mathrm{y}\uvec{y}_\mathrm{s}.\tag{2.1}
-\]</p>
-<p>\(\rf{b}\) orientatsiooni kirjeldamiseks on antud juhul kõige lihtsam viis kasutada lihtsalt nurka \(\theta\), kuid hiljem ruumilisi kehasid uurides näeme, et praktilisem on kirjeldada \(\rf{b}\) ühikvektorite suunda \(\rf{s}\) suhtes: 
+\vb{p}_\mathrm{b}=p_\mathrm{x}\uvec{x}_\mathrm{s}+p_\mathrm{y}\uvec{y}_\mathrm{s}.\tag{2.1}
+\]
+
+Tihtipeale tahame kõiki suuruseid esitada fikseeritud \(\rf{b}\) süsteemis, mistõttu võime ühikvektorid \(\uvec{x}_\mathrm{s}\) ja \(\uvec{y}_\mathrm{s}\) märkimata jätta ja kirjutada lihtsalt
 \[
-\begin{align}
-    &amp;\uvec{x}_\mathrm{b}=\cos\theta\uvec{x}_\mathrm{s}+\sin\theta\uvec{y}_\mathrm{s}\tag{2.2}\\
-    &amp;\uvec{y}_\mathrm{b}=-\sin\theta\uvec{x}_\mathrm{s}+\cos\theta\uvec{y}_\mathrm{s}.
-\tag{2.3}
-\end{align}
-\]</p>
-<p>Eeldusel et tahame kõiki suuruseid esitada \(\rf{b}\) süsteemis, võime ühikvektorid \(\uvec{x}_s\) ja \(\uvec{y}_s\) märkimata jätta ja kirjutada 
-\[
-\vb{p}=\begin{bmatrix}
-        p_\mathrm{x}\\
-        p_\mathrm{y}
+\vb{p}_\mathrm{b}=\begin{bmatrix}
+        p_\mathrm{bx}\\
+        p_\mathrm{by}
     \end{bmatrix}.
-\]</p>
-<p>Keha süsteemi kirjeldavad ühikvektorid saame maatriksi \(R\) abil ümber kirjutada: 
+\]
+
+\(\rf{b}\) <strong>orientatsiooni</strong> kirjeldamiseks on antud juhul kõige lihtsam viis kasutada lihtsalt nurka \(\theta\), kuid hiljem ruumilisi kehasid uurides näeme, et kasulikum on kirjeldada suunda ühikvektorite kaudu, mis antud juhul väljendub kui
 \[
-R=\begin{bmatrix}
+\begin{align*}
+    &amp;\uvec{x}_\mathrm{b}=\uvec{x}_\mathrm{s}\cos\theta+\uvec{y}_\mathrm{s}\sin\theta,\\
+    &amp;\uvec{y}_\mathrm{b}=-\uvec{x}_\mathrm{s}\sin\theta+\uvec{y}_\mathrm{s}\cos\theta.
+\end{align*}
+\]
+
+Tuues need ühikvektorid kokku ning jättes jällegi \(\uvec{x}_s\) ja \(\uvec{y}_s\) märkimata, saame
+\[
+R_\mathrm{b}=\begin{bmatrix}
         \uvec{x}_\mathrm{b}&amp;\uvec{y}_\mathrm{b}
     \end{bmatrix}=
     \begin{bmatrix}
         \cos\theta&amp;-\sin\theta\\
         \sin\theta&amp;\cos\theta
-    \end{bmatrix}.
-\]</p>
-<p>Maatriks \(R\) on <strong>pööramismaatriks</strong> ning koos vektoriga \(\vb{p}\) kirjeldavad need \(\rf{b}\) positsiooni ja orientatsiooni \(\rf{s}\) suhtes. Jätkates sama mõttekäiku, saame tasandile ka kolmanda koordinatsüsteemi \(\rf{c}\) lisada. Sel juhul kirjeldab seda paar \((R_c,r_c)\), mis on defineeritud kui 
+    \end{bmatrix},
+\]
+kus maatriks \(R_\mathrm{b}\) on <strong>pööramismaatriks</strong>. Koos vektoriga \(\vb{p}_\mathrm{b}\) kirjeldavad need \(\rf{b}\) positsiooni ja orientatsiooni \(\rf{s}\) suhtes.</p>
+
+Jätkates sama mõttekäiku, saame tasandile ka kolmanda koordinatsüsteemi \(\rf{c}\) lisada. Sel juhul kirjeldab seda paar \( (\vb{p}_\mathrm{c}, R_\mathrm{c}) \), mis on defineeritud kui 
 \[
-\vb{r}_c=\begin{bmatrix}
-        r_\mathrm{x}\\
-        r_\mathrm{y}
+\vb{p}_\mathrm{c}=\begin{bmatrix}
+        p_\mathrm{cx}\\
+        p_\mathrm{cy}
     \end{bmatrix}, \qquad
     R_c=\begin{bmatrix}
         \cos\phi&amp;-\sin\phi\\
         \sin\phi&amp;\cos\phi
     \end{bmatrix}.
-\]</p>
+\]
 <figure class="chapter-figure static-figure" role="img" aria-label="Kolm koordinaatsüsteemi tasandil"><div id="fig-2d-v2"></div><noscript>Joonise kuvamiseks tuleb JavaScript sisse lülitada.</noscript></figure>
 <script type="text/plain" id="fig-2d-v2-source">
-\begin{tikzpicture}[
-    x=1.5cm, y=1.5cm,
-    axis/.style={line width=0.9pt,
-    -{Triangle[length=4.5mm,width=2.3mm]}},
-    vector/.style={line width=0.6pt,
-    -{Triangle[length=2.4mm,width=1.2mm]}},
-    angle/.style={line width=0.5pt,
-    -{Stealth[length=1.4mm,width=1.1mm]}},
-    reference/.style={densely dashed,line width=0.4pt}
-    ]
-    \coordinate (S) at (0,0);
-    \coordinate (B) at (2,2);
-    \coordinate (C) at (3,1);
-    % Background grid
-    \foreach \x in {-1,0,1,2,3,4,5}
-    \draw[gray!65,line width=0.25pt]
-    (\x,-1.5) -- (\x,3.5);
-    \foreach \y in {-1,0,1,2,3}
-    \draw[gray!65,line width=0.25pt]
-    (-1.5,\y) -- (5.5,\y);
-    % Hatching at the fixed frame
-    \foreach \t in {0,0.08,...,0.56} {
-    \draw[line width=0.4pt]
-    (\t,-0.08) -- ({\t+0.08},0);
-    \draw[line width=0.4pt]
-    (-0.08,\t) -- (0,{\t+0.08});
-    }
-    % Connecting vectors
-    \draw[vector] (S) -- (B)
-    node[midway,above left] {$\vb{p}$};
-    \draw[vector] (B) -- (C)
-    node[pos=0.4,above] {$\vb{q}$};
-    \draw[vector] (S) -- (C)
-    node[midway,below right] {$\vb{r}$};
-    % Fixed frame {s}
-    \draw[axis] (S) -- ++(1,0)
-    node[below,yshift=-1pt]
-    {$\uvec{x}_{\mathrm{s}}$};
-    \draw[axis] (S) -- ++(0,1)
-    node[left,pos=0.86]
-    {$\uvec{y}_{\mathrm{s}}$};
-    \node[below left,inner sep=1pt,yshift=-1pt] at (S)
-    {$\rf{b}$};
-    % Frame {b}
-    \draw[axis] (B) -- ++(0,1)
-    node[right,pos=0.86]
-    {$\uvec{x}_{\mathrm{b}}$};
-    \draw[axis] (B) -- ++(-1,0)
-    node[below,pos=0.86]
-    {$\uvec{y}_{\mathrm{b}}$};
-    \node[above left,inner sep=1pt] at (B)
-    {$\rf{b}$};
-    
-    % Frame {c}
-    \draw[axis] (C) -- ++(-1,0)
-    node[above,pos=0.86]
-    {$\uvec{x}_{\mathrm{c}}$};
-    \draw[axis] (C) -- ++(0,-1)
-    node[right,pos=0.86]
-    {$\uvec{y}_{\mathrm{c}}$};
-    \node[below right,inner sep=1pt,yshift=-1pt] at (C)
-    {$\rf{c}$};
-    
-    % Dashed angular references
-    \draw[reference] (B) -- ++(0.8,0);
-    \draw[reference] (C) -- ++(0.8,0);
-    \draw[reference] (C) -- ++(0,0.8);
-    
-    % theta: horizontal reference to x_b
-    \draw[angle] (B) ++(0.41,0)
-    arc[start angle=0,end angle=90,radius=0.41];
-    \path (B) ++(36:0.62) node {$\theta$};
-    
-    % psi: vertical reference to x_c
-    \draw[angle] (C) ++(0,0.56)
-    arc[start angle=90,end angle=180,radius=0.56];
-    \path (C) ++(114:0.73) node {$\psi$};
-    
-    % phi: horizontal reference to x_c
-    \draw[angle] (C) ++(0.40,0)
-    arc[start angle=0,end angle=180,radius=0.40];
-    \path (C) ++(53:0.64) node {$\phi$};
-\end{tikzpicture}
 </script>
-<p>Süsteemi \(\rf{c}\) on võimalik kirjeldada ka \(\rf{b}\) suhtes. Selleks defieerime vektori \(\vb{p}_\mathrm{cb}\):
+Süsteemi \(\rf{c}\) on võimalik kirjeldada ka \(\rf{b}\) suhtes. Selleks defieerime vektori \(\vb{p}_\mathrm{bc}\):
 \[
 \vb{p}_\mathrm{cb}=\begin{bmatrix}
-        p_\mathrm{cb-x}\\
-        p_\mathrm{cb-y}
+        p_\mathrm{bcx}\\
+        p_\mathrm{bcy}
     \end{bmatrix}, \qquad
-    R_\mathrm{cb}=\begin{bmatrix}
+    R_\mathrm{bc}=\begin{bmatrix}
         \cos\psi&amp;-\sin\psi\\
         \sin\psi&amp;\cos\psi
     \end{bmatrix}.
-\]</p>
-<p>Kui meile on teada \((R_\mathrm{cb},\vb{p}_\mathrm{cb})\) (ehk \(\rf{c}\) konfiguratsioon \(\rf{b}\) suhtes) ja \((P,b)\) (\(\rf{b}\) konfiguratsioon \(\rf{s}\) suhtes), siis saame \(\rf{c}\) konfiguratsioon \(\rf{s}\) suhtes arvutada kui 
+\]
+<p>Kui meile on teada \((R_\mathrm{bc},\vb{p}_\mathrm{bc})\) (ehk \(\rf{c}\) konfiguratsioon \(\rf{b}\) suhtes) ja \((R,\vb{p})\) (\(\rf{b}\) konfiguratsioon \(\rf{s}\) suhtes), siis saame \(\rf{c}\) konfiguratsiooni \(\rf{s}\) suhtes arvutada kui 
 \[
-\begin{align}
-    &amp;R=PQ\tag{2.4}\\
-    &amp;\vb{r}=\vb{p}+Pq
-\tag{2.5}
-\end{align}
+\begin{align*}
+    &amp;R_\mathrm{c}=R_\mathrm{b}R_\mathrm{bc}\\
+    &amp;\vb{p}_\mathrm{c}=\vb{p}_\mathrm{b}+R_\mathrm{bc}\vb{p}
+\end{align*}
 \]</p>
-<p>Seega ei kirjelda \((P,b)\) vaid \(\rf{b}\) konfiguratsiooni, vaid selle abil on võimalik \(\rf{b}\) koordinaatides kirjeldatud element <strong>teisendada</strong> \(\rf{s}\) koordinaatidesse.</p>
+Seega ei kirjelda \((R_\mathrm{b},\vb{p}_\mathrm{b})\) ainult \(\rf{b}\) konfiguratsiooni, vaid selle abil on võimalik \(\rf{b}\) koordinaatides kirjeldatud element <strong>teisendada</strong> \(\rf{s}\) koordinaatidesse.</p>
 <h2 id="jäiga-keha-liikumine-tasandil">2.2 Jäiga keha liikumine
 tasandil</h2>
-<p>Vaatame jäika keha, millele on kinnitatud punkti (\(\rf{s}\) järgi) (0, 0) koordinaatsüsteem \(\rf{b}\) ja punkti (3, 1) koordinaatsüsteem \(\rf{c}\). Süsteem \(\rf{b}\) on seega taustsüsteemiga \(\rf{s}\) esialgu kohakuti ning süsteemi \(\rf{c}\) kirjeldab paar \((R,\,\vb{r})\) süsteemis \(\rf{s}\). Keha liigutatakse sedasi, et süsteemist \(\rf{b}\) saab \(\rf{b'}\). Liikumise tulemus on selline, et süsteemist \(\rf{c}\) saab \(\rf{c'}\). Leiame \(\rf{c'}\) positsiooni ja orientatsiooni kirjeldavad nihke- ja pööramismaatriksid.</p>
+
+<p>Vaatame jäika keha, millele on kinnitatud \(\rf{s}\) punkti (0; 0) koordinaadistik \(\rf{b}\) ja punkti (3; 1) koordinaadistik \(\rf{c}\). Süsteem \(\rf{b}\) on seega taustsüsteemiga \(\rf{s}\) esialgu kohakuti ning süsteemi \(\rf{c}\) konfiguratsiooni kirjeldab \((R_\mathrm{c};\,\vb{p}_\mathrm{c})\). Peale keha liigutatamist saab süsteemist \(\rf{b}\) süsteem \(\rf{b'}\) süsteemist \(\rf{c}\) saab \(\rf{c'}\). Leiame \(\rf{c'}\) positsiooni ja orientatsiooni kirjeldavad nihkevektori ja pööramismaatriksi.</p>
 <figure class="chapter-figure static-figure" role="img" aria-label="Jäiga keha liikumine tasandil"><div id="fig-screw-2d"></div><noscript>Joonise kuvamiseks tuleb JavaScript sisse lülitada.</noscript></figure>
-<script type="text/plain" id="fig-screw-2d-source">
-\begin{tikzpicture}[
-    x=1.2cm,y=1.2cm,
-    axis/.style={line width=0.7pt,
-    -{Triangle[length=3.5mm,width=1.8mm]}},
-    vector/.style={line width=0.45pt,
-    -{Triangle[length=1.9mm,width=0.95mm]}},
-    stepnumber/.style={circle,draw=black,fill=white,
-    line width=0.6pt,minimum size=4.2mm,
-    inner sep=0pt}
-    ]
-    % Geometry and coordinate frames shared by both panels
-    \newcommand{\panelbase}{%
-    \fill[black!18] (1.58,0.42)
-    ellipse[x radius=2.08,y radius=0.97];
-    \fill[black!18] (1.58,3.58)
-    ellipse[x radius=0.98,y radius=2.08];
-    
-    % Grid over the shaded bodies
-    \foreach \x in {-1,0,1,2,3,4}
-    \draw[gray!65,line width=0.25pt]
-    (\x,-0.5) -- (\x,5.5);
-    \foreach \y in {0,1,2,3,4,5}
-    \draw[gray!65,line width=0.25pt]
-    (-1.5,\y) -- (4.5,\y);
-    
-    \coordinate (S)  at (0,0);
-    \coordinate (B)  at (2,2);
-    \coordinate (C)  at (3,1);
-    \coordinate (Cp) at (1,5);
-    
-    \draw[axis] (S) -- ++(1,0);
-    \draw[axis] (S) -- ++(0,1);
-    \draw[axis] (B) -- ++(-1,0);
-    \draw[axis] (B) -- ++(0,1);
-    \draw[axis] (C) -- ++(-1,0);
-    \draw[axis] (C) -- ++(0,-1);
-    \draw[axis] (Cp) -- ++(1,0);
-    \draw[axis] (Cp) -- ++(0,-1);
-    
-    \node[below left,inner sep=1pt] at (S)
-    {$\rf{s,b}$};
-    \node[above right,inner sep=1pt,yshift=1pt] at (C)
-    {$\rf{c}$};
-    \node[below right,inner sep=1pt] at (Cp)
-    {$\rf{c'}$};
-    }
-    \panelbase
-    \coordinate (A) at (-1,3);
-    \node[below right,inner sep=1pt] at (B)
-    {$\{\mathrm{b}'\}$};
-    % Hatching at the fixed origin
-    \foreach \t in {0,0.08,...,0.64} {
-    \draw[line width=0.35pt]
-    (\t,-0.08) -- ({\t+0.08},0);
-    \draw[line width=0.35pt]
-    (-0.08,\t) -- (0,{\t+0.08});
-    }
-    % Position vectors
-    \draw[vector] (S) -- (C);
-    \draw[vector] (S) -- (B);
-    \draw[vector] (S) -- (A);
-    \draw[vector] (S) -- (Cp);
-    
-    \node at (1.66,0.40) {$\vb{r}$};
-    \node at (0.48,0.86) {$\vb{p}$};
-    \node at (-0.72,1.30) {$P\vb{r}$};
-    \node at (1,3.20) {$\vb{r}'$};
-    % Intermediate frame
-    \draw[axis] (A) -- ++(1,0);
-    \draw[axis] (A) -- ++(0,-1);
-    % Step 1: rotation
-    \draw[black!56,line width=2.5pt,
-    -{Straight Barb[length=4.5mm,width=7mm]}]
-    (1.56,0.56)
-    .. controls (1.13,1.60) and (0.35,1.75)
-    .. (-0.38,1.60);
-    \node[stepnumber] at (0.81,1.40) {1};
-    % Step 2: translation
-    \draw[black!56,line width=2.5pt,
-    -{Triangle[length=4.5mm,width=2.5mm]}]
-    (A) -- (Cp);
-    \node[stepnumber] at (-0.27,3.74) {2};
-    \node at (0.20,4.60) {$\vb{p}$};
-\end{tikzpicture}
-</script>
-<p>Kuna pöörlemine toimub süsteemi \(\rf{b}\) ümber, siis kirjeldab \(\rf{b'}\) positsiooni ja orientatsiooni lihtsalt paar \((P,\,\vb{p})\). Antud juhul 
+
+\(\rf{b'}\) positsiooni ja orientatsiooni kirjeldab pööramismaatriksi ja nihkevektori paar \((R,\,\vb{p})\). Antud juhul 
 \[
 \vb{p}=\begin{bmatrix}
         2\\
         2
     \end{bmatrix}, \qquad
-    P=\begin{bmatrix}
+    R=\begin{bmatrix}
         \cos90&amp;-\sin90\\
         \sin90&amp;\cos90
     \end{bmatrix}.
-\]</p>
-<p>\(\rf{c}\rightarrow\rf{c'}\) kirjeldab samuti paar \((P,\,\vb{p})\), aga kuna \(\rf{c}\) on juba esialgu \(\rf{s}\) suunas \((R,\,\vb{r})\) järgi nihkes, peame seda nihet samuti \((P,\,\vb{p})\) jagu muundama. See tähendab, et kõigepealt pöörame vektorit \(\vb{r}\) vastavalt pööramismaatriksile \(P\), ning siis nihutame süsteemi vektori \(\vb{p}\) jagu. Süsteemi \(\rf{c'}\) kirjeldav pööramismaatriks on seega 
+\]
+Teisenduse \(\rf{c}\rightarrow\rf{c'}\) kirjeldamiseks paneme tähele, et \(\rf{c}\) on juba esialgu \(\rf{s}\) suunas \((R_\mathrm{c},\,\vb{p}_\mathrm{c})\) järgi nihkes. Seega peame seda nihet samuti \((R,\,\vb{p})\) jagu muundama. See tähendab, et kõigepealt pöörame vektorit \(\vb{p}_\mathrm{c}\) vastavalt pööramismaatriksile \(R\), ning siis nihutame süsteemi vektori \(\vb{p}\) jagu. Süsteemi \(\rf{c'}\) kirjeldav pööramismaatriks on seega 
 \[
 \begin{aligned}
-    R'=PR&amp;=
+    R'_\mathrm{c}=RR_\mathrm{c}&amp;=
     \begin{bmatrix}
         \cos90&amp;-\sin90\\
         \sin90&amp;\cos90
@@ -1174,11 +958,11 @@ tasandil</h2>
         -1&amp;0
     \end{bmatrix}.
 \end{aligned}
-\]</p>
-<p>Sarnaselt leiame nihkevektori: 
+\]
+Sarnaselt leiame nihkevektori: 
 \[
 \begin{aligned}
-    \vb{r}'=P\vb{r}+\vb{p}&amp;=
+    \vb{p}'_\mathrm{c}=R\vb{p}_\mathrm{c}+\vb{p}&amp;=
     \begin{bmatrix}
         0&amp;-1\\
         1&amp;0
@@ -1604,138 +1388,6 @@ R=\mathrm{Rot}(\uvec{\omega},\theta),
  kus \(\mathrm{s}_\theta=\sin\theta\) ja \(\mathrm{c}_\theta=\cos\theta\). Ühikmaatriksit ümber \(\uvec{\omega}\) teatava nurga \(\theta\) võrra pöörates on võimalik luua iga \(R\in SO(3)\). Pane ka tähele, et \(\mathrm{Rot}(\uvec{\omega},\,\theta)=\mathrm{Rot}(-\uvec{\omega},\,-\theta)\)</p>
 <figure class="chapter-figure static-figure" role="img" aria-label="Pööramine fikseeritud ja kehaga seotud telje suhtes"><div id="fig-rotation-v2"></div><noscript>Joonise kuvamiseks tuleb JavaScript sisse lülitada.</noscript></figure>
 <script type="text/plain" id="fig-rotation-v2-source">
-\newcommand*\uvec[1]{\hat{\mathbf{#1}}}
-\newcommand*\vb[1]{\mathbf{#1}}
-\newcommand*\rf[1]{\left\{\mathrm{{#1}}\right\}}
-
-\begin{tikzpicture}[
-    x=1.5cm,y=1.5cm,
-    draw=black,text=black,
-    axis/.style={line width=1pt,
-    -{Triangle[length=5.5mm,width=3mm]}},
-    spin/.style={line width=0.45pt,
-    -{Stealth[length=1.3mm,width=0.9mm]}}
-    ]
-    % Broad gray arrow: starting position and angle
-    \newcommand{\flowarrow}[3]{%
-    \begin{scope}[shift={(#1,#2)},rotate=#3]
-        \fill[gray]
-        (0,-0.05) -- (0.37,-0.05)
-        -- (0.26,-0.18) -- (0.42,-0.18)
-        -- (0.60,0) -- (0.42,0.18)
-        -- (0.26,0.18) -- (0.37,0.05)
-        -- (0,0.05) -- cycle;
-    \end{scope}
-    }
-    
-    % Elliptical arrow around a rotation axis
-    \newcommand{\spinmark}[3]{%
-    \begin{scope}[shift={(#1,#2)},rotate=#3]
-        \draw[spin]
-        ({0.17*cos(140)},{0.065*sin(140)})
-        arc[start angle=140,end angle=430,
-        x radius=0.17,y radius=0.065];
-    \end{scope}
-    }
-    
-    % Background, border, and divider
-    \draw[line width=1pt]
-    (0.09,0.08) rectangle (8.90,6.67);
-    \draw[line width=1pt]
-    (0.09,4.55) -- (8.90,4.55);
-    
-    %================ Top panel ================
-    \coordinate (T) at (3.20,5.52);
-    \foreach \x/\y in {2.63/4.83,4.10/5.37,2.90/6.40}
-    \draw[axis] (T) -- (\x,\y);
-    
-    \node at (2.48,4.95) {$\uvec{x}$};
-    \node at (4.02,5.17) {$\uvec{y}$};
-    \node at (2.75,6.28) {$\uvec{z}$};
-    \spinmark{3.06}{5.94}{20}
-    \node at (3.53,5.99) {$90^\circ$};
-    
-    \flowarrow{4.13}{5.73}{0}
-    
-    \coordinate (Tp) at (5.55,5.38);
-    \foreach \x/\y in {6.45/5.23,6.15/6.10,5.25/6.23}
-    \draw[axis] (Tp) -- (\x,\y);
-    
-    \node at (6.55,5.38) {$\uvec{x}'$};
-    \node at (6.32,6.00) {$\uvec{y}'$};
-    \node at (5.14,6.27) {$\uvec{z}'$};
-    \node at (6.03,4.83)
-    {$R=\operatorname{Rot}(\hat{\mathrm{z}},90^\circ)$};
-    
-    %================ Lower panel ================
-    % Fixed coordinate frame {s}
-    \coordinate (S) at (0.96,2.38);
-    \foreach \x/\y in {0.17/1.92,1.76/1.92,0.96/3.30}
-    \draw[axis] (S) -- (\x,\y);
-    
-    \node at (0.36,1.78) {$\uvec{x}_{\mathrm{s}}$};
-    \node at (1.69,1.78) {$\uvec{y}_{\mathrm{s}}$};
-    \node at (0.75,3.25) {$\uvec{z}_{\mathrm{s}}$};
-    \node at (0.95,2.05) {$\{\mathrm{s}\}$};
-    
-    % Initial body frame {b}
-    \coordinate (B) at (3.87,2.37);
-    \foreach \x/\y in {3.87/3.29,3.08/2.83,3.08/1.92}
-    \draw[axis] (B) -- (\x,\y);
-    
-    \node at (4.10,3.25) {$\uvec{x}_{\mathrm{b}}$};
-    \node at (3.20,2.94) {$\uvec{y}_{\mathrm{b}}$};
-    \node at (3.19,1.78) {$\uvec{z}_{\mathrm{b}}$};
-    \node at (4.05,2.21) {$\{\mathrm{b}\}$};
-    
-    % Branches for the two rotation conventions
-    \flowarrow{4.36}{2.60}{30}
-    \flowarrow{4.36}{1.78}{-30}
-    
-    %---------- Fixed-frame rotation ----------
-    \draw[axis] (5.50,3.36) -- (5.50,4.28);
-    \node at (5.69,4.33) {$\uvec{z}_{\mathrm{s}}$};
-    \spinmark{5.50}{3.80}{0}
-    \node at (5.98,3.79) {$90^\circ$};
-    
-    \node[align=center] at (5.61,2.88)
-    {$R_{sb'}=RR_{sb}$\\[1pt]
-    };
-    %fixed frame\\rotation};
-    \flowarrow{6.38}{3.16}{0}
-    
-    % Resulting frame {b'}
-    \coordinate (Bp) at (8.04,3.15);
-    \foreach \x/\y in {8.04/4.07,7.25/2.70,8.83/2.70}
-    \draw[axis] (Bp) -- (\x,\y);
-    
-    \node at (7.81,4.08) {$\uvec{x}_{\mathrm{b}'}$};
-    \node at (7.18,2.93) {$\uvec{y}_{\mathrm{b}'}$};
-    \node at (8.65,2.60) {$\uvec{z}_{\mathrm{b}'}$};
-    \node at (8.03,2.86) {$\{\mathrm{b}'\}$};
-    
-    %---------- Body-frame rotation ----------
-    \draw[axis] (5.86,2.06) -- (5.08,1.61);
-    \node at (5.37,1.46) {$\uvec{z}_{\mathrm{b}}$};
-    \spinmark{5.56}{1.88}{120}
-    \node at (5.94,1.69) {$90^\circ$};
-    
-    \node[align=center] at (5.56,0.83)
-    {$R_{sb''}=R_{sb}R$\\[1pt]};
-    %{$R_{sb''}=R_{sb}R$\\[1pt]
-    %body frame\\rotation};
-    \flowarrow{6.38}{1.15}{0}
-    
-    % Resulting frame {b''}
-    \coordinate (Bpp) at (7.97,1.07);
-    \foreach \x/\y in {7.17/1.53,7.97/0.15,7.17/0.61}
-    \draw[axis] (Bpp) -- (\x,\y);
-    
-    \node at (7.39,1.66) {$\uvec{x}_{\mathrm{b}''}$};
-    \node at (8.25,0.26) {$\uvec{y}_{\mathrm{b}''}$};
-    \node at (7.34,0.40) {$\uvec{z}_{\mathrm{b}''}$};
-    \node at (8.30,1.10) {$\{\mathrm{b}''\}$};
-\end{tikzpicture}
 </script>
 <p>Vaatame olukorda, kus \(R_\mathrm{sb}\) tähistab süsteemi \(\rf{b}\) referentssüsteemi \(\rf{s}\) suhtes. Tahame \(\rf{b}\) pöörata telje \(\uvec{\omega}\) ümber nurga \(\theta\) võrra. Et pööramine oleks üheselt mõistetav, peame täpsustama, kas \(\uvec{\omega}\) tähistab pööramistelge \(\rf{s}\) või \(\rf{b}\) koordinaatides (kui just \(\rf{s}\) ja \(\rf{b}\) ei kattu).</p>
 <p>Olgu \(\rf{b'}\) uus süsteem juhul kui \(\uvec{\omega}_\mathrm{s}=\uvec{\omega}\) (pöörlemistelg asub fikseeritud süsteemis \(\rf{s}\)) ja \(\rf{b''}\) uus süsteem juhul kui \(\uvec{\omega}_\mathrm{b}=\uvec{\omega}\). Neid operatsioone saab arvutada kui 
@@ -1950,124 +1602,6 @@ koordinaatsüsteemi liigutamine</h4>
 \]</p>
 <figure class="chapter-figure static-figure" role="img" aria-label="Homogeense teisenduse rakendamine eri järjekorras"><div id="fig-translation-multi"></div><noscript>Joonise kuvamiseks tuleb JavaScript sisse lülitada.</noscript></figure>
 <script type="text/plain" id="fig-translation-multi-source">
-\begin{tikzpicture}[
-    x=1.8cm,y=1.8cm,
-    draw=black!85,text=black!85,
-    axis/.style={line width=0.95pt,
-    -{Triangle[length=4.3mm,width=2.3mm]}},
-    ghost/.style={axis,draw=lightgray},
-    translation/.style={draw=gray,line width=3pt,
-    -{Triangle[length=6mm,width=3.3mm]}},
-    stepnumber/.style={circle,draw=black!85,fill=white,
-    line width=0.8pt,minimum size=4.5mm,inner sep=0pt}
-    ]
-    % Three projected axes from a named origin
-    \newcommand{\triad}[4]{%
-    \foreach \ang in {#2,#3,#4}
-    \draw[axis] (#1) -- ++(\ang:0.80);
-    }
-    
-    % Border and panel divider
-    \path[use as bounding box] (0,0) rectangle (8.71,4.15);
-    \draw[line width=1pt]
-    (0.09,0.10) rectangle (8.61,4.03);
-    \draw[line width=1pt]
-    (3.67,0.10) -- (3.67,4.03);
-    
-    %================ Left panel ================
-    \coordinate (BL) at (1.04,3.09);
-    \coordinate (SL) at (2.43,2.30);
-    \coordinate (G)  at (1.04,1.50);
-    \coordinate (Bp) at (2.43,0.70);
-    
-    % Dashed position guides
-    \draw[line width=0.45pt,dash pattern=on 2pt off 2pt]
-    (BL) -- (SL) -- (G);
-    
-    % Intermediate pose after rotation
-    \foreach \ang in {90,210,330}
-    \draw[ghost] (G) -- ++(\ang:0.80);
-    
-    \triad{BL}{90}{150}{210}
-    \triad{SL}{90}{210}{330}
-    \triad{Bp}{90}{210}{330}
-    
-    % Frame and axis labels
-    \foreach \x/\y/\lab in {
-    0.85/3.85/{\hat{\mathrm{x}}_{\mathrm{b}}},
-    0.25/3.38/{\hat{\mathrm{y}}_{\mathrm{b}}},
-    0.49/2.58/{\hat{\mathrm{z}}_{\mathrm{b}}},
-    1.31/3.20/{\{\mathrm{b}\}},
-    1.86/1.74/{\hat{\mathrm{x}}_{\mathrm{s}}},
-    2.99/1.74/{\hat{\mathrm{y}}_{\mathrm{s}}},
-    2.27/3.08/{\hat{\mathrm{z}}_{\mathrm{s}}},
-    2.43/1.99/{\{\mathrm{s}\}},
-    2.63/1.42/{\hat{\mathrm{x}}_{\mathrm{b}'}},
-    1.67/0.52/{\hat{\mathrm{y}}_{\mathrm{b}'}},
-    3.23/0.51/{\hat{\mathrm{z}}_{\mathrm{b}'}},
-    2.43/0.42/{\{\mathrm{b}'\}}
-    } \node at (\x,\y) {$\lab$};
-    
-    % Step 1: rotation
-    \draw[draw=gray,line width=3pt,
-    -{Straight Barb[length=3.2mm,width=4.7mm]}]
-    (1.58,2.73)
-    .. controls (1.22,2.48) and (1.22,2.16)
-    .. (1.55,1.88);
-    \node[stepnumber] at (1.34,2.38) {1};
-    
-    % Step 2: translation
-    \draw[translation] (1.74,1.09) -- (Bp);
-    \node[stepnumber] at (1.92,1.01) {2};
-    
-    %================ Right panel ================
-    \coordinate (BR)  at (6.35,2.21);
-    \coordinate (SR)  at (7.74,1.42);
-    \coordinate (Bpp) at (4.94,2.98);
-    
-    \triad{BR}{90}{150}{210}
-    \triad{SR}{90}{210}{330}
-    
-    % Translated intermediate pose
-    % Small offsets keep the gray axes visible
-    \draw[ghost] (Bpp) -- ++(0,0.84);
-    \draw[ghost] (Bpp) -- ++(-0.70,0.43);
-    \draw[ghost] (Bpp) -- ++(-0.70,-0.35);
-    
-    % Step 1: translation
-    \draw[translation] (5.63,2.63) -- (4.98,2.98);
-    \node[stepnumber] at (5.47,2.73) {1};
-    
-    % Step 2: rotation
-    \draw[draw=lightgray,line width=1.5pt,
-    -{Stealth[length=2.5mm,width=1.8mm]}]
-    (4.69,2.96)
-    .. controls (4.51,3.15) and (4.49,2.94)
-    .. (4.62,2.76)
-    .. controls (4.77,2.55) and (4.86,2.58)
-    .. (4.78,2.81);
-    
-    % Final frame; white underlay separates overlapping axes
-    \foreach \ang in {150,270,210}
-    \draw[axis,preaction={draw=white,line width=3pt,-}]
-    (Bpp) -- ++(\ang:0.80);
-    \node[stepnumber] at (4.62,2.48) {2};
-    
-    \foreach \x/\y/\lab in {
-    6.60/2.99/{\hat{\mathrm{x}}_{\mathrm{b}}},
-    5.70/2.41/{\hat{\mathrm{y}}_{\mathrm{b}}},
-    5.88/1.65/{\hat{\mathrm{z}}_{\mathrm{b}}},
-    6.60/2.19/{\{\mathrm{b}\}},
-    7.14/0.85/{\hat{\mathrm{x}}_{\mathrm{s}}},
-    8.32/0.85/{\hat{\mathrm{y}}_{\mathrm{s}}},
-    7.57/2.24/{\hat{\mathrm{z}}_{\mathrm{s}}},
-    7.76/1.14/{\{\mathrm{s}\}},
-    4.11/3.26/{\hat{\mathrm{x}}_{\mathrm{b}''}},
-    5.18/2.20/{\hat{\mathrm{y}}_{\mathrm{b}''}},
-    4.07/2.65/{\hat{\mathrm{z}}_{\mathrm{b}''}},
-    5.28/3.16/{\{\mathrm{b}''\}}
-    } \node at (\x,\y) {$\lab$};
-\end{tikzpicture}
 </script>
 <p>Joonisel on esitatud \(\theta=90^{\circ}\) teisendus \(T\) ümber pöörlemistelje \(\uvec{\omega}=(0,\,0,\,1)\) koos nihkega \(p=(0,\,2,\,0)\) ehk 
 \[
@@ -2118,21 +1652,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function el(tag, attrs, parent=svg) {const n=document.createElementNS(NS,tag); for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.appendChild(n);return n;}
     const defs=el('defs',{});
     function arrow(name,color,len,width) {const m=el('marker',{id:`${id}-${name}`,markerWidth:len,markerHeight:width,refX:len,refY:width/2,orient:'auto',markerUnits:'userSpaceOnUse',viewBox:`0 0 ${len} ${width}`},defs);el('path',{d:`M0 0 L${len} ${width/2} L0 ${width} Z`,fill:color},m);}
-    arrow('axis','#222',15,8);arrow('vec','#222',9,5);arrow('turn','#222',5,4);arrow('ghost','#ccc',13,7);arrow('flow','#888',20,11);
+    arrow('axis','var(--figure-ink)',15,8);arrow('vec','var(--figure-ink)',9,5);arrow('turn','var(--figure-ink)',5,4);arrow('ghost','var(--figure-ghost)',13,7);arrow('flow','var(--figure-flow)',20,11);
     const P=([x,y])=>`${x*U} ${-y*U}`, polar=(a,r=1)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)], add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
-    function line(a,b,style='axis',extra={}) {let color=style==='ghost'?'#ccc':style==='flow'?'#888':'#222';let width=style==='axis'||style==='ghost'?1.25:style==='flow'?4:style==='grid'?.32:.7;if(style==='grid')color='#a6a6a6';let attr={x1:a[0]*U,y1:-a[1]*U,x2:b[0]*U,y2:-b[1]*U,stroke:color,'stroke-width':width,...extra};if(['axis','vec','turn','ghost','flow'].includes(style))attr['marker-end']=`url(#${id}-${style})`;return el('line',attr);}
-    function path(d,style='plain',extra={}){return el('path',{d,fill:'none',stroke:style==='flow'?'#888':'#222','stroke-width':style==='flow'?4:.7,...(['turn','flow','vec'].includes(style)?{'marker-end':`url(#${id}-${style})`}:{}),...extra});}
+    function line(a,b,style='axis',extra={}) {let color=style==='ghost'?'var(--figure-ghost)':style==='flow'?'var(--figure-flow)':'var(--figure-ink)';let width=style==='axis'||style==='ghost'?1.25:style==='flow'?4:style==='grid'?.32:.7;if(style==='grid')color='var(--figure-grid)';let attr={x1:a[0]*U,y1:-a[1]*U,x2:b[0]*U,y2:-b[1]*U,stroke:color,'stroke-width':width,...extra};if(['axis','vec','turn','ghost','flow'].includes(style))attr['marker-end']=`url(#${id}-${style})`;return el('line',attr);}
+    function path(d,style='plain',extra={}){return el('path',{d,fill:'none',stroke:style==='flow'?'var(--figure-flow)':'var(--figure-ink)','stroke-width':style==='flow'?4:.7,...(['turn','flow','vec'].includes(style)?{'marker-end':`url(#${id}-${style})`}:{}),...extra});}
     function arc(o,r,a,b,style='turn'){let s=add(o,polar(a,r)),e=add(o,polar(b,r));let delta=b-a;path(`M ${P(s)} A ${r*U} ${r*U} 0 ${Math.abs(delta)>180?1:0} ${delta>0?0:1} ${P(e)}`,style);}
-    function label(x,y,tex,size=13.3){const f=el('foreignObject',{x:x*U-85,y:-y*U-12,width:170,height:24,overflow:'visible','pointer-events':'none'}),d=document.createElement('div');d.setAttribute('xmlns','http://www.w3.org/1999/xhtml');d.style.cssText=`font-size:${size}px;line-height:24px;text-align:center;white-space:nowrap;color:#222`;if(window.katex)d.innerHTML=window.katex.renderToString(tex,{throwOnError:false,macros:{'\\rf':'\\left\\{#1\\right\\}','\\vb':'\\boldsymbol{#1}','\\uvec':'\\hat{\\boldsymbol{#1}}'}});else d.textContent=tex;f.appendChild(d);}
+    function label(x,y,tex,size=13.3){const f=el('foreignObject',{x:x*U-85,y:-y*U-12,width:170,height:24,overflow:'visible','pointer-events':'none'}),d=document.createElement('div');d.setAttribute('xmlns','http://www.w3.org/1999/xhtml');d.style.cssText=`font-size:${size}px;line-height:24px;text-align:center;white-space:nowrap;color:var(--figure-ink)`;if(window.katex)d.innerHTML=window.katex.renderToString(tex,{throwOnError:false,macros:{'\\rf':'\\left\\{#1\\right\\}','\\vb':'\\boldsymbol{#1}','\\uvec':'\\hat{\\boldsymbol{#1}}'}});else d.textContent=tex;f.appendChild(d);}
     function frame(o,angles,style='axis',len=1){angles.forEach(a=>line(o,add(o,polar(a,len)),style));}
     function grid(x1,x2,y1,y2){for(let x=Math.ceil(x1);x<=x2;x++)line([x,y1],[x,y2],'grid');for(let y=Math.ceil(y1);y<=y2;y++)line([x1,y],[x2,y],'grid');}
     function hatch(){for(let i=0;i<8;i++){let t=i*.08;line([t,-.08],[t+.08,0],'plain');line([-.08,t],[0,t+.08],'plain');}}
-    function polygon(points,fill='#d1d1d1',stroke='none'){el('polygon',{points:points.map(p=>P(p).replace(' ',',' )).join(' '),fill,stroke});}
-    function rect(x,y,w,h){el('rect',{x:x*U,y:-(y+h)*U,width:w*U,height:h*U,fill:'none',stroke:'#222','stroke-width':1.3});}
-    function circle(x,y,r,fill='#222',stroke='none'){el('circle',{cx:x*U,cy:-y*U,r:r*U,fill,stroke,'stroke-width':1});}
+    function polygon(points,fill='var(--figure-body)',stroke='none'){el('polygon',{points:points.map(p=>P(p).replace(' ',',' )).join(' '),fill,stroke});}
+    function rect(x,y,w,h){el('rect',{x:x*U,y:-(y+h)*U,width:w*U,height:h*U,fill:'none',stroke:'var(--figure-ink)','stroke-width':1.3});}
+    function circle(x,y,r,fill='var(--figure-ink)',stroke='none'){el('circle',{cx:x*U,cy:-y*U,r:r*U,fill,stroke,'stroke-width':1});}
     function labels(arr){arr.forEach(([x,y,t])=>label(x,y,t));}
     const uv=(a,b)=>`\\uvec{${a}}_{\\mathrm{${b}}}`, fr=a=>`\\{\\mathrm{${a}}\\}`;
-    function number(x,y,n){circle(x,y,.10,'white','#222');label(x,y,String(n),11);}
+    function number(x,y,n){circle(x,y,.10,'var(--figure-white)','var(--figure-ink)');label(x,y,String(n),11);}
     fn({svg,el,line,path,arc,label,labels,frame,grid,hatch,polygon,rect,circle,number,P,polar,add,uv,fr});
   }
   figure('fig-2d-v2',[-1.85,-1.8,5.85,3.8],({line,arc,labels,frame,grid,hatch,uv,fr})=>{
@@ -2141,10 +1675,10 @@ document.addEventListener('DOMContentLoaded', () => {
     labels([[.8,1.18,'\\vb{p}'],[2.45,1.67,'\\vb{q}'],[1.65,.32,'\\vb{r}'],[1,-.28,uv('x','s')],[-.25,.86,uv('y','s')],[-.23,-.22,fr('s')],[2.25,2.85,uv('x','b')],[1.15,1.76,uv('y','b')],[1.8,2.18,fr('b')],[2.15,1.22,uv('x','c')],[3.25,.12,uv('y','c')],[3.25,.78,fr('c')],[2.5,2.36,'\\theta'],[2.7,1.69,'\\psi'],[3.4,1.5,'\\phi']]);
   });
   figure('fig-screw-2d',[-1.9,-.85,4.9,5.9],({el,line,path,labels,frame,grid,hatch,number,P,uv,fr})=>{
-    el('ellipse',{cx:1.58*U,cy:-.42*U,rx:2.08*U,ry:.97*U,fill:'#d1d1d1'});el('ellipse',{cx:1.58*U,cy:-3.58*U,rx:.98*U,ry:2.08*U,fill:'#d1d1d1'});grid(-1.5,4.5,-.5,5.5);hatch();const S=[0,0],B=[2,2],C=[3,1],Cp=[1,5],A=[-1,3];frame(S,[0,90]);frame(B,[180,90]);frame(C,[180,270]);frame(Cp,[0,270]);frame(A,[0,270]);[C,B,A,Cp].forEach(q=>line(S,q,'vec'));path(`M ${P([1.56,.56])} C ${P([1.13,1.6])} ${P([.35,1.75])} ${P([-.38,1.6])}`,'flow');line(A,Cp,'flow');number(.81,1.4,1);number(-.27,3.74,2);labels([[-.25,-.2,fr('s,b')],[3.25,1.2,fr('c')],[1.25,4.8,"\\{\\mathrm{c}'\\}"],[2.25,1.8,"\\{\\mathrm{b}'\\}"],[1.66,.4,'\\vb{r}'],[.48,.86,'\\vb{p}'],[-.72,1.3,'P\\vb{r}'],[1,3.2,"\\vb{r}'"],[.2,4.6,'\\vb{p}']]);
+    el('ellipse',{cx:1.58*U,cy:-.42*U,rx:2.08*U,ry:.97*U,fill:'var(--figure-body)'});el('ellipse',{cx:1.58*U,cy:-3.58*U,rx:.98*U,ry:2.08*U,fill:'var(--figure-body)'});grid(-1.5,4.5,-.5,5.5);hatch();const S=[0,0],B=[2,2],C=[3,1],Cp=[1,5],A=[-1,3];frame(S,[0,90]);frame(B,[180,90]);frame(C,[180,270]);frame(Cp,[0,270]);frame(A,[0,270]);[C,B,A,Cp].forEach(q=>line(S,q,'vec'));path(`M ${P([1.56,.56])} C ${P([1.13,1.6])} ${P([.35,1.75])} ${P([-.38,1.6])}`,'flow');line(A,Cp,'flow');number(.81,1.4,1);number(-.27,3.74,2);labels([[-.25,-.2,fr('s,b')],[3.25,1.2,fr('c')],[1.25,4.8,"\\{\\mathrm{c}'\\}"],[2.25,1.8,"\\{\\mathrm{b}'\\}"],[1.66,.4,'\\vb{r}'],[.48,.86,'\\vb{p}'],[-.72,1.3,'P\\vb{r}'],[1,3.2,"\\vb{r}'"],[.2,4.6,'\\vb{p}']]);
   });
   figure('fig-translation',[-1.2,-1.1,7.6,3.8],({el,line,label,labels,polygon,uv})=>{
-    const S=[0,0],B=[5.54,2.06];polygon([[0,0],[1,0],[.44,-.64],[-.56,-.64]],'#e4e4e4');for(let t=-.48;t<.9;t+=.10)line([t,0],[t-.45,-.60],'grid');el('ellipse',{cx:5.44*U,cy:-2.12*U,rx:1.585*U,ry:1.108*U,transform:`rotate(20 ${5.44*U} ${-2.12*U})`,fill:'none',stroke:'#222','stroke-width':1.33});line(S,[-.56,-.64]);line(S,[1,0]);line(S,[0,1]);line(S,B,'vec');line(B,[4.84,2.46]);line(B,[5.69,1.39]);line(B,[5.94,2.76]);labels([[-.75,-.72,uv('x','s')],[1.2,0,uv('y','s')],[.1,1.2,uv('z','s')],[2.8,.85,'\\vb{p}'],[4.62,2.5,uv('x','b')],[5.85,1.19,uv('y','b')],[6.15,2.8,uv('z','b')]]);
+    const S=[0,0],B=[5.54,2.06];polygon([[0,0],[1,0],[.44,-.64],[-.56,-.64]],'var(--figure-plane)');for(let t=-.48;t<.9;t+=.10)line([t,0],[t-.45,-.60],'grid');el('ellipse',{cx:5.44*U,cy:-2.12*U,rx:1.585*U,ry:1.108*U,transform:`rotate(20 ${5.44*U} ${-2.12*U})`,fill:'none',stroke:'var(--figure-ink)','stroke-width':1.33});line(S,[-.56,-.64]);line(S,[1,0]);line(S,[0,1]);line(S,B,'vec');line(B,[4.84,2.46]);line(B,[5.69,1.39]);line(B,[5.94,2.76]);labels([[-.75,-.72,uv('x','s')],[1.2,0,uv('y','s')],[.1,1.2,uv('z','s')],[2.8,.85,'\\vb{p}'],[4.62,2.5,uv('x','b')],[5.85,1.19,uv('y','b')],[6.15,2.8,uv('z','b')]]);
   });
   figure('fig-orientation',[-1.35,-1.45,7.7,1.45],({line,circle,labels,frame,uv,fr})=>{
     const A=[0,0],B=[3.15,0],C=[6.3,0];frame(A,[210,-30,90]);frame(B,[-30,30,90]);frame(C,[90,30,150]);line([-.866,-.5],[0,-1],'plain',{'stroke-dasharray':'3 3'});line([0,-1],[.866,-.5],'plain',{'stroke-dasharray':'3 3'});[A,B,C].forEach(([x])=>{circle(x,-1,.035);labels([[x-.22,-1.05,'\\mathrm{p}']])});labels([[-.93,-.33,uv('x','a')],[.90,-.3,uv('y','a')],[-.22,.91,uv('z','a')],[0,-.27,fr('a')],[4,-.7,uv('x','b')],[4,.68,uv('y','b')],[2.94,.91,uv('z','b')],[2.9,-.23,fr('b')],[6.08,.91,uv('x','c')],[7.2,.38,uv('y','c')],[5.42,.38,uv('z','c')],[6.3,-.25,fr('c')]]);
@@ -2155,7 +1689,7 @@ document.addEventListener('DOMContentLoaded', () => {
   figure('fig-rotation-v2',[-.2,-.25,9.2,7],({line,arc,labels,frame,rect,polygon,uv,fr})=>{
     rect(.09,.08,8.81,6.59);line([.09,4.55],[8.9,4.55],'plain');
     const axis=(o,ends)=>ends.forEach(p=>line(o,p));
-    const flow=(x,y,a=0)=>{let r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);polygon([[0,-.05],[.37,-.05],[.26,-.18],[.42,-.18],[.6,0],[.42,.18],[.26,.18],[.37,.05],[0,.05]].map(([u,v])=>[x+c*u-s*v,y+s*u+c*v]),'#888');};
+    const flow=(x,y,a=0)=>{let r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);polygon([[0,-.05],[.37,-.05],[.26,-.18],[.42,-.18],[.6,0],[.42,.18],[.26,.18],[.37,.05],[0,.05]].map(([u,v])=>[x+c*u-s*v,y+s*u+c*v]),'var(--figure-flow)');};
     axis([3.2,5.52],[[2.63,4.83],[4.10,5.37],[2.90,6.40]]);arc([3.06,5.94],.14,140,430);flow(4.13,5.73);axis([5.55,5.38],[[6.45,5.23],[6.15,6.10],[5.25,6.23]]);
     axis([.96,2.38],[[.17,1.92],[1.76,1.92],[.96,3.30]]);axis([3.87,2.37],[[3.87,3.29],[3.08,2.83],[3.08,1.92]]);flow(4.36,2.60,30);flow(4.36,1.78,-30);line([5.5,3.36],[5.5,4.28]);arc([5.5,3.8],.15,140,430);flow(6.38,3.16);axis([8.04,3.15],[[8.04,4.07],[7.25,2.70],[8.83,2.70]]);line([5.86,2.06],[5.08,1.61]);arc([5.56,1.88],.15,140,430);flow(6.38,1.15);axis([7.97,1.07],[[7.17,1.53],[7.97,.15],[7.17,.61]]);
     labels([[2.48,4.95,'\\uvec{x}'],[4.02,5.17,'\\uvec{y}'],[2.75,6.28,'\\uvec{z}'],[3.53,5.99,'90^\\circ'],[6.55,5.38,"\\uvec{x}'"],[6.32,6,"\\uvec{y}'"],[5.14,6.27,"\\uvec{z}'"],[6.03,4.83,'R=\\operatorname{Rot}(\\hat{\\mathrm{z}},90^\\circ)'],[.36,1.78,uv('x','s')],[1.69,1.78,uv('y','s')],[.75,3.25,uv('z','s')],[.95,2.05,fr('s')],[4.10,3.25,uv('x','b')],[3.2,2.94,uv('y','b')],[3.19,1.78,uv('z','b')],[4.05,2.21,fr('b')],[5.69,4.33,uv('z','s')],[5.98,3.79,'90^\\circ'],[5.61,2.88,"R_{sb'}=RR_{sb}"],[7.81,4.08,uv('x',"b'")],[7.18,2.93,uv('y',"b'")],[8.65,2.6,uv('z',"b'")],[8.03,2.86,fr("b'")],[5.37,1.46,uv('z','b')],[5.94,1.69,'90^\\circ'],[5.56,.83,"R_{sb''}=R_{sb}R"],[7.39,1.66,uv('x',"b''")],[8.25,.26,uv('y',"b''")],[7.34,.4,uv('z',"b''")],[8.3,1.1,fr("b''")]]);
@@ -2164,7 +1698,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const A=[0,0],B=[-1.74,1],C=[1.74,0];line(A,B,'vec');line(B,C,'vec');line(A,C,'vec');frame(A,[210,-30,90]);frame(B,[90,150,210]);frame(C,[30,90,-30]);circle(-3.05,.25,.06);labels([[-1, .32,'p_{ab}'],[.4,.75,'p_{bc}'],[.95,-.22,'p_{ac}'],[-.70,-.65,uv('x','a')],[.70,-.65,uv('y','a')],[-.23,.96,uv('z','a')],[0,-.29,fr('a')],[-1.98,1.91,uv('x','b')],[-2.71,1.43,uv('y','b')],[-2.35,.37,uv('z','b')],[-1.43,1.22,fr('b')],[2.67,.35,uv('x','c')],[1.51,.96,uv('y','c')],[2.39,-.63,uv('z','c')],[2.26,0,fr('c')],[-2.85,.10,'\\mathrm{v}']]);
   });
   figure('fig-translation-multi',[-.15,-.2,8.9,4.35],({line,path,frame,rect,labels,number,P,uv,fr})=>{
-    rect(.09,.1,8.52,3.93);line([3.67,.1],[3.67,4.03],'plain');const BL=[1.04,3.09],SL=[2.43,2.30],G=[1.04,1.50],Bp=[2.43,.70],BR=[6.35,2.21],SR=[7.74,1.42],Bpp=[4.94,2.98];line(BL,SL,'plain',{'stroke-dasharray':'3 3'});line(SL,G,'plain',{'stroke-dasharray':'3 3'});frame(G,[90,210,330],'ghost',.8);frame(BL,[90,150,210],'axis',.8);frame(SL,[90,210,330],'axis',.8);frame(Bp,[90,210,330],'axis',.8);path(`M ${P([1.58,2.73])} C ${P([1.22,2.48])} ${P([1.22,2.16])} ${P([1.55,1.88])}`,'flow');number(1.34,2.38,1);line([1.74,1.09],Bp,'flow');number(1.92,1.01,2);frame(BR,[90,150,210],'axis',.8);frame(SR,[90,210,330],'axis',.8);frame(Bpp,[90,150,210],'ghost',.8);line([5.63,2.63],[4.98,2.98],'flow');number(5.47,2.73,1);path(`M ${P([4.69,2.96])} C ${P([4.51,3.15])} ${P([4.49,2.94])} ${P([4.62,2.76])} C ${P([4.77,2.55])} ${P([4.86,2.58])} ${P([4.78,2.81])}`,'turn',{stroke:'#aaa'});frame(Bpp,[150,270,210],'axis',.8);number(4.62,2.48,2);
+    rect(.09,.1,8.52,3.93);line([3.67,.1],[3.67,4.03],'plain');const BL=[1.04,3.09],SL=[2.43,2.30],G=[1.04,1.50],Bp=[2.43,.70],BR=[6.35,2.21],SR=[7.74,1.42],Bpp=[4.94,2.98];line(BL,SL,'plain',{'stroke-dasharray':'3 3'});line(SL,G,'plain',{'stroke-dasharray':'3 3'});frame(G,[90,210,330],'ghost',.8);frame(BL,[90,150,210],'axis',.8);frame(SL,[90,210,330],'axis',.8);frame(Bp,[90,210,330],'axis',.8);path(`M ${P([1.58,2.73])} C ${P([1.22,2.48])} ${P([1.22,2.16])} ${P([1.55,1.88])}`,'flow');number(1.34,2.38,1);line([1.74,1.09],Bp,'flow');number(1.92,1.01,2);frame(BR,[90,150,210],'axis',.8);frame(SR,[90,210,330],'axis',.8);frame(Bpp,[90,150,210],'ghost',.8);line([5.63,2.63],[4.98,2.98],'flow');number(5.47,2.73,1);path(`M ${P([4.69,2.96])} C ${P([4.51,3.15])} ${P([4.49,2.94])} ${P([4.62,2.76])} C ${P([4.77,2.55])} ${P([4.86,2.58])} ${P([4.78,2.81])}`,'turn',{stroke:'var(--figure-muted)'});frame(Bpp,[150,270,210],'axis',.8);number(4.62,2.48,2);
     labels([[.85,3.85,uv('x','b')],[.25,3.38,uv('y','b')],[.49,2.58,uv('z','b')],[1.31,3.2,fr('b')],[1.86,1.74,uv('x','s')],[2.99,1.74,uv('y','s')],[2.27,3.08,uv('z','s')],[2.43,1.99,fr('s')],[2.63,1.42,uv('x',"b'")],[1.67,.52,uv('y',"b'")],[3.23,.51,uv('z',"b'")],[2.43,.42,fr("b'")],[6.60,2.99,uv('x','b')],[5.70,2.41,uv('y','b')],[5.88,1.65,uv('z','b')],[6.60,2.19,fr('b')],[7.14,.85,uv('x','s')],[8.32,.85,uv('y','s')],[7.57,2.24,uv('z','s')],[7.76,1.14,fr('s')],[4.11,3.26,uv('x',"b''")],[5.18,2.20,uv('y',"b''")],[4.07,2.65,uv('z',"b''")],[5.28,3.16,fr("b''")]]);
   });
 });
@@ -2207,7 +1741,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const m = el('marker', {id, markerWidth:length, markerHeight:width,
       refX:length, refY:width/2, orient:'auto', markerUnits:'userSpaceOnUse',
       viewBox:`0 0 ${length} ${width}`}, defs);
-    el('path', {d:`M0 0 L${length} ${width/2} L0 ${width} Z`, fill:'#000'}, m);
+    el('path', {d:`M0 0 L${length} ${width/2} L0 ${width} Z`, fill:'var(--figure-black)'}, m);
   }
   marker('axis-arrow', 17.008, 8.693);
   marker('position-arrow', 9.071, 4.535);
@@ -2216,18 +1750,18 @@ document.addEventListener('DOMContentLoaded', function () {
     return el('line', {x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),...attrs});
   }
   const pt = 96/72.27;
-  for (let x=-1; x<=3; x++) line(x,-1.5,x,2.5,{stroke:'#a6a6a6','stroke-width':0.25*pt});
-  for (let y=-1; y<=2; y++) line(-1.5,y,3.5,y,{stroke:'#a6a6a6','stroke-width':0.25*pt});
+  for (let x=-1; x<=3; x++) line(x,-1.5,x,2.5,{stroke:'var(--figure-grid)','stroke-width':0.25*pt});
+  for (let y=-1; y<=2; y++) line(-1.5,y,3.5,y,{stroke:'var(--figure-grid)','stroke-width':0.25*pt});
   function rotated(x,y) {return [px+c*x-sn*y,py+sn*x+c*y];}
   const vertices=[[0,0],[0,1.22],[.32,1.22],[.32,.42],[.53,.42],[.53,0]].map(([x,y])=>rotated(x,y)).map(([x,y])=>`${X(x)},${Y(y)}`).join(' ');
-  el('polygon',{points:vertices,fill:'#d1d1d1',class:'body-shape','data-drag':'move'});
-  for(let i=0;i<=7;i++){const t=i*.08;line(t,-.08,t+.08,0,{stroke:'black','stroke-width':.4*pt});line(-.08,t,0,t+.08,{stroke:'black','stroke-width':.4*pt});}
-  const axis={stroke:'black','stroke-width':.9*pt,'marker-end':'url(#axis-arrow)'};
+  el('polygon',{points:vertices,fill:'var(--figure-body)',class:'body-shape','data-drag':'move'});
+  for(let i=0;i<=7;i++){const t=i*.08;line(t,-.08,t+.08,0,{stroke:'var(--figure-black)','stroke-width':.4*pt});line(-.08,t,0,t+.08,{stroke:'var(--figure-black)','stroke-width':.4*pt});}
+  const axis={stroke:'var(--figure-black)','stroke-width':.9*pt,'marker-end':'url(#axis-arrow)'};
   line(0,0,1,0,axis); line(0,0,0,1,axis);
-  line(0,0,px,py,{stroke:'black','stroke-width':.6*pt,'marker-end':'url(#position-arrow)'});
-  line(px,py,px+.83,py,{stroke:'black','stroke-width':.4*pt,'stroke-dasharray':'1.4 1.4'});
+  line(0,0,px,py,{stroke:'var(--figure-black)','stroke-width':.6*pt,'marker-end':'url(#position-arrow)'});
+  line(px,py,px+.83,py,{stroke:'var(--figure-black)','stroke-width':.4*pt,'stroke-dasharray':'1.4 1.4'});
   const radius=.47, start=[px+radius,py], end=[px+radius*c,py+radius*sn];
-  if (Math.abs(rad) > 1e-8) el('path',{d:`M ${X(start[0])} ${Y(start[1])} A ${radius*scale} ${radius*scale} 0 0 ${rad > 0 ? 0 : 1} ${X(end[0])} ${Y(end[1])}`,fill:'none',stroke:'black','stroke-width':.5*pt,'marker-end':'url(#angle-arrow)'});
+  if (Math.abs(rad) > 1e-8) el('path',{d:`M ${X(start[0])} ${Y(start[1])} A ${radius*scale} ${radius*scale} 0 0 ${rad > 0 ? 0 : 1} ${X(end[0])} ${Y(end[1])}`,fill:'none',stroke:'var(--figure-black)','stroke-width':.5*pt,'marker-end':'url(#angle-arrow)'});
   const bx=rotated(1,0), by=rotated(0,1);
   line(px,py,...bx,axis); line(px,py,...by,axis);
   // KaTeX typesets the same math labels used by the rest of the chapter.
@@ -2294,8 +1828,8 @@ document.addEventListener('DOMContentLoaded', function () {
   place([px/2,py/2],'\\vb{p}',16,[[nx*18,-ny*18],[-nx*18,ny*18],[0,-20],[0,20]]);
   // The handle sits beyond the body's top edge and rotates about its origin.
   const base = rotated(.16, 1.22), handle = rotated(.16, 1.58);
-  line(...base, ...handle, {stroke:'#2466a0','stroke-width':1.2,'pointer-events':'none'});
-  el('circle', {cx:X(handle[0]), cy:Y(handle[1]), r:7, fill:'#2466a0', stroke:'white', 'stroke-width':1.5, class:'rotation-handle', 'data-drag':'rotate'});
+  line(...base, ...handle, {stroke:'var(--figure-handle)','stroke-width':1.2,'pointer-events':'none'});
+  el('circle', {cx:X(handle[0]), cy:Y(handle[1]), r:7, fill:'var(--figure-handle)', stroke:'var(--figure-white)', 'stroke-width':1.5, class:'rotation-handle', 'data-drag':'rotate'});
   }
   function point(event) {
     const svg = target.querySelector('svg');
@@ -2346,7 +1880,7 @@ document.addEventListener('DOMContentLoaded', function () {
       {left: '\\(', right: '\\)', display: false}
     ],
     macros: {
-      '\\rf': '\\left\\{#1\\right\\}',
+      '\\rf': '\\left\\{\\mathrm{#1}\\right\\}',
       '\\vb': '\\mathbf{#1}',
       '\\uvec': '\\hat{\\mathbf{#1}}'
     },
@@ -2355,7 +1889,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Compare the actual formula and tag widths with their available line width.
-  const equations = Array.from(document.querySelectorAll('article.chapter .katex-display'));
+  const equations = Array.from(document.querySelectorAll('article.chapter .katex-display:not(.figure-values .katex-display)'));
   const containers = equations.map(function (equation) {
     const container = document.createElement('span');
     container.className = 'equation-container';
