@@ -889,7 +889,7 @@ Jätkates sama mõttekäiku, saame tasandile ka kolmanda koordinatsüsteemi \(\r
 
 Süsteemi \(\rf{c}\) on võimalik kirjeldada ka \(\rf{b}\) suhtes. Selleks defieerime vektori \(\vb{p}_\mathrm{bc}\):
 \[
-\vb{p}_\mathrm{cb}=\begin{bmatrix}
+\vb{p}_\mathrm{bc}=\begin{bmatrix}
         p_\mathrm{bcx}\\
         p_\mathrm{bcy}
     \end{bmatrix}, \qquad
@@ -1445,7 +1445,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const target = document.getElementById('translation-2d');
   const state = {x: 2, y: 1, angle: Math.PI / 3};
   let drag = null;
-  function format(n) { return (Math.abs(n) < 0.0005 ? 0 : n).toFixed(2); }
+  function format(n) { return (Math.abs(n) < 0.0005 ? 0 : n).toFixed(2).replace('.', '{,}'); }
   function math(id, tex) {
     const node = document.getElementById(id);
     if (window.katex) window.katex.render(tex, node, {throwOnError: false, displayMode: true});
